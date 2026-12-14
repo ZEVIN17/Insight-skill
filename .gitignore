@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+
+# Local design notes and evaluation records
+/Insight skill *.md
+/evals/*.md
+/evals/replay/
+
+# Superseded builds
+/Insight-skill-v1.0.0.zip
+/Insight-skill-v*-rc.*.zip

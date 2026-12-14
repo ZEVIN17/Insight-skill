@@ -1,0 +1,1 @@
+项目做到这一步，我们漏掉了什么？Insight 是一个只读的 Agent Skill，帮你把早期决策、近期结果和其他领域的经验联系起来，找到值得追问的新问题。 / What are we missing? Insight is a read-only agent skill that connects past decisions, recent results, and ideas from other fields to help you find the next question worth asking.

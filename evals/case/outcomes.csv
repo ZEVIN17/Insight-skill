@@ -1,0 +1,13 @@
+qid,kind,lex,rank,section
+a1,simple,1,1,1
+a2,simple,1,1,0
+a3,simple,1,1,1
+a4,simple,0,1,0
+a5,simple,0,1,0
+a6,simple,0,0,1
+b1,scoped,1,1,1
+b2,scoped,1,0,1
+b3,scoped,1,0,1
+b4,scoped,0,0,1
+b5,scoped,0,0,1
+b6,scoped,0,0,0

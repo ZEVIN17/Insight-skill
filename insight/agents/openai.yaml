@@ -1,0 +1,4 @@
+interface:
+  display_name: "洞见 · Insight"
+  short_description: "从手头的进展里发现遗漏的联系，看看别人在相似处境下怎么做"
+  default_prompt: "用 $insight 看看最近这段工作，有没有什么我们一直没注意到、却会改变判断的事？"
