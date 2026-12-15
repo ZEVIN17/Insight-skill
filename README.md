@@ -2,18 +2,14 @@
 
 # 洞见 · Insight
 
-简体中文 · [English](README_EN.md) · [快速开始](#在自己的项目里试试) · [下载 v2.0.0](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/main/Insight-skill-v2.0.0.zip) · [MIT](LICENSE)
+简体中文 · [English](README_EN.md) · [快速开始](#在自己的项目里试试) · [安装包 v3.0.0](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/main/Insight-skill-v3.0.0.zip) · [MIT](LICENSE)
 
 > 不识庐山真面目，只缘身在此山中。<br>
 > —— 苏轼《题西林壁》
 
-你还记得项目中每一次探索和改动的理由嘛？你是否好奇它们汇总在一起，到底改变了什么？以及哪些让你苦恼已久的问题，到底有没有更优解呢？
+Insight 是一个只读的 Agent Skill，设计初衷是帮你发现项目里容易忽略的内在联系，从历史中沉淀新的洞见。 它会仔细翻阅已有的设计稿、日志、数据和反馈等等，对照当初的目标，看最近的改动究竟解决了什么，又还有哪些板块值得进一步推进。遇到你反复纠结修改的难题，它还会主动查找那些你可能未曾了解，却又和当前问题息息相关领域的最佳实践，详细说明哪些经验可以借用，哪些成果可以参考。
 
-也许，答案早就暗藏在项目之中；也许，你也需要一些他山之石帮助打磨自己的宝玉。
-
-**Insight 是一个只读的 Agent Skill，设计初衷是帮你发现项目里容易忽略的内在联系，从历史中沉淀新的洞见。** 它会仔细翻阅已有的设计稿、日志、数据和反馈等等，对照当初的目标，看最近的改动究竟解决了什么，又还有哪些板块值得进一步推进。遇到你反复纠结修改的难题，它还会主动查找那些你可能未曾了解，却又和当前问题息息相关领域的最佳实践，详细说明哪些经验可以借用，哪些成果可以参考。
-
-真心希望Insight能为你提供新的源头活水，助力你才思泉涌。
+希望 Insight 能为你提供新的源头活水，助力你才思泉涌。
 
 ## 退一步，能看见什么？
 
@@ -61,7 +57,7 @@ Insight 借用这个思路，把读数放回各自的采样位置。**那 16 帧
 
 ## 在自己的项目里试试
 
-解压[安装包](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/main/Insight-skill-v2.0.0.zip)，或直接使用仓库里的 [`insight/`](insight/) 文件夹。使用 [Codex](https://developers.openai.com/codex/skills/) 时，把整个文件夹复制到 `~/.agents/skills/`，然后打开自己的项目。
+解压[安装包](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/main/Insight-skill-v3.0.0.zip)，或直接使用仓库里的 [`insight/`](insight/) 文件夹。使用 [Codex](https://developers.openai.com/codex/skills/) 时，把整个文件夹复制到 `~/.agents/skills/`，然后打开自己的项目。
 
 **还没想好具体要问什么？** 一句话就可以开始。
 
@@ -69,7 +65,7 @@ Insight 借用这个思路，把读数放回各自的采样位置。**那 16 帧
 $insight 帮我看看这个项目，你有什么发现？
 ```
 
-Insight 会对照项目最初的目标和最近的进展。也许当初的权宜之计，早已成了大家默认的前提。也许最近的一次成功，让过去几次失败有了新的解释。
+Insight 会顺着一个想法往后看。它后来被采用了吗？当初的权宜之计，有没有渐渐变成大家默认的前提？你已经想明白的部分是起点。如果几条方向都值得深究，Insight 会分别讲清它们的依据和可能性。
 
 **有件事一直想不通？** 像跟同事聊项目一样，说说你遇到了什么，卡在了哪里。
 

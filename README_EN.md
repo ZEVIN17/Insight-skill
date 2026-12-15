@@ -2,19 +2,15 @@
 
 # Insight · 洞见
 
-English · [简体中文](README.md) · [Quick start](#try-it-on-your-project) · [Download v2.0.0](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/main/Insight-skill-v2.0.0.zip) · [MIT](LICENSE)
+English · [简体中文](README.md) · [Quick start](#try-it-on-your-project) · [Package v3.0.0](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/main/Insight-skill-v3.0.0.zip) · [MIT](LICENSE)
 
 > You can’t see the forest for the trees.
 
-Looking back, do you remember what led you to try each new idea and why you made each change along the way? Do you ever wonder what it all adds up to? What if there’s a better way to solve that problem you’ve been wrestling with for so long?
+Insight is a read-only agent skill that helps you spot overlooked connections in your project’s history. It compares your design notes, logs, data, and feedback with your original goals to see what recent changes have solved and where further work could pay off.
 
-Perhaps the answer has been there all along, tucked away in your own work. Or perhaps, as an old Chinese saying suggests, a stone from another mountain can bring out the luster of your own jade.
+When you keep revisiting the same problem, Insight looks for solutions in other fields that face similar challenges, even if you haven’t named those fields. It explains which techniques you could adapt and which findings might inform your next move.
 
-**Insight is a read-only agent skill designed to help you spot connections you might otherwise miss and draw fresh insights from your project’s history.** It reads your design notes, logs, data, and feedback with your original goals in mind. What have the latest changes actually solved? Which ideas are worth pursuing further?
-
-When the same problem persists through revision after revision, Insight looks for ways people have tackled it in fields you might never have thought to explore. It explains which techniques you could borrow and which findings could shed light on your own work.
-
-My hope is that Insight becomes a wellspring of inspiration that sets your own ideas flowing.
+I hope Insight sparks fresh ideas for your own work.
 
 ## What can you see when you step back?
 
@@ -62,7 +58,7 @@ Each pair of mornings is seven days apart. The records don’t track walking rou
 
 ## Try it on your project
 
-Unzip the [download](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/main/Insight-skill-v2.0.0.zip) or use the [`insight/`](insight/) folder from this repository. For [Codex](https://developers.openai.com/codex/skills/), copy the entire folder into `~/.agents/skills/` and open your project.
+Unzip the [package](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/main/Insight-skill-v3.0.0.zip) or use the [`insight/`](insight/) folder from this repository. For [Codex](https://developers.openai.com/codex/skills/), copy the entire folder into `~/.agents/skills/` and open your project.
 
 **Not sure what to ask yet?** One line is enough.
 
@@ -70,7 +66,7 @@ Unzip the [download](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/mai
 $insight Take a look at my project. What stands out to you?
 ```
 
-Insight looks at what you set out to do and what’s changed since. Maybe a temporary workaround has become an assumption everyone takes for granted. Maybe a recent success casts a few earlier failures in a different light.
+Insight follows an idea through the project’s history. Did it make it into practice? Has a temporary workaround become an assumption everyone takes for granted? Insight builds on what you’ve already figured out. When several directions look promising, it explores what each would open up and what evidence supports it.
 
 **Something you can’t quite figure out?** Tell Insight what happened and where you’re stuck, just as you would tell a colleague.
 
