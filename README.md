@@ -11,6 +11,16 @@ Insight 是一个只读的 Agent Skill，设计初衷是帮你发现项目里容
 
 希望 Insight 能为你提供新的源头活水，助力你才思泉涌。
 
+## 先看一个例子
+
+**项目卡住时，先问「我们漏看了哪条证据？」** 在[显微成像模拟案例](examples/microscopy/)里，从 8 帧叠到 64 帧还是只有一个宽峰；真正补上采样空隙的，却是被剔除的 16 帧。[直接看结果图](examples/figures/microscopy-zh.png)，或[安装后自己试](#在自己的项目里试试)。
+
+```text
+$insight 只看 examples/microscopy 的本地资料。继续加拍值得吗？请指出一条容易被忽略的记录，以及它能和不能证明什么。
+```
+
+在 Claude Code 中用 `/insight`。运行前可先读[技能说明](insight/SKILL.md)。
+
 ## 退一步，能看见什么？
 
 以下两个案例使用模拟数据。你可以展开图表，也可以打开[显微成像](examples/microscopy/)或[单车调度](examples/bikeshare/)项目，自己问一次 Insight。
