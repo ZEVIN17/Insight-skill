@@ -20,6 +20,8 @@ I hope Insight sparks fresh ideas for your own work.
 $insight Using only the local files in examples/microscopy, is it worth collecting more frames? Point to one overlooked record and explain what it does and does not show.
 ```
 
+Open the agent from the repository root to try the example. The install ZIP does not include it; alternatively, download the [scenario](examples/microscopy/README.md) and [acquisition log](examples/microscopy/profiles.csv) to `examples/microscopy/` in your workspace.
+
 In Claude Code, use `/insight`. You can [read the skill instructions](insight/SKILL.md) before running it.
 
 ## What can you see when you step back?
