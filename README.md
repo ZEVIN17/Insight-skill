@@ -19,6 +19,8 @@ Insight 是一个只读的 Agent Skill，设计初衷是帮你发现项目里容
 $insight 只看 examples/microscopy 的本地资料。继续加拍值得吗？请指出一条容易被忽略的记录，以及它能和不能证明什么。
 ```
 
+试用时请在仓库根目录打开 Agent；安装 ZIP 不含示例，也可以把[案例说明](examples/microscopy/README.md)和[采集记录](examples/microscopy/profiles.csv)下载到工作目录的 `examples/microscopy/`。
+
 在 Claude Code 中用 `/insight`。运行前可先读[技能说明](insight/SKILL.md)。
 
 ## 退一步，能看见什么？
