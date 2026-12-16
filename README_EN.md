@@ -12,6 +12,16 @@ When you keep revisiting the same problem, Insight looks for solutions in other 
 
 I hope Insight sparks fresh ideas for your own work.
 
+## Start with one example
+
+**When a project stalls, ask what evidence you might have missed.** In the [simulated microscopy project](examples/microscopy/), stacking 8 to 64 frames still leaves one broad peak. The clue is in the 16 discarded frames: they sampled between the original pixel centers. [See the chart](examples/figures/microscopy-en.png) or [install and try the example](#try-it-on-your-project).
+
+```text
+$insight Using only the local files in examples/microscopy, is it worth collecting more frames? Point to one overlooked record and explain what it does and does not show.
+```
+
+In Claude Code, use `/insight`. You can [read the skill instructions](insight/SKILL.md) before running it.
+
 ## What can you see when you step back?
 
 Both examples use simulated data. Explore the charts or ask Insight about the [microscopy](examples/microscopy/) or [bike share](examples/bikeshare/) project yourself.
