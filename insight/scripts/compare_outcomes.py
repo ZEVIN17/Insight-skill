@@ -93,7 +93,11 @@ def summarize(patterns, names):
         pairs.append({"from": names[a], "to": names[b], "gained": saved, "lost": lost,
                       "both_hit": wins[a]-lost, "both_miss": n-wins[a]-saved,
                       "net": saved-lost, "delta_pp": round(100*(saved-lost)/n, 6)})
-    return {"n": n, "hits": dict(zip(names, wins)), "pairs": pairs,
+    exclusive = dict.fromkeys(names, 0)
+    for bits, count in patterns.items():
+        if sum(bits) == 1:
+            exclusive[names[bits.index(1)]] += count
+    return {"n": n, "hits": dict(zip(names, wins)), "exclusive_hits": exclusive, "pairs": pairs,
             "patterns": {"".join(map(str, k)): v for k, v in sorted(patterns.items())},
             "oracle_union_hits": n-patterns[(0,) * len(names)]}
 
@@ -158,6 +162,9 @@ def brief(report):
     def section(title, data):
         totals = "，".join(f"{label(k)}命中{v}" for k, v in data["hits"].items())
         lines = [f"{title}共{data['n']}项，{totals}。"]
+        if len(data["hits"]) > 2:
+            unique = "，".join(f"{label(k)}为{v}" for k, v in data["exclusive_hits"].items())
+            lines.append(f"本次比较中只有该方案命中的项数，{unique}。")
         for pair in data["pairs"]:
             lines.append(
                 f"{label(pair['from'])}改用{label(pair['to'])}，"

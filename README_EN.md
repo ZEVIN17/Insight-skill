@@ -2,13 +2,15 @@
 
 # Insight · 洞见
 
-English · [简体中文](README.md) · [Quick start](#try-it-on-your-project) · [Package v3.0.0](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/main/Insight-skill-v3.0.0.zip) · [MIT](LICENSE)
+English · [简体中文](README.md) · [Quick start](#try-it-on-your-project) · [Package v4.0.1](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/main/Insight-skill-v4.0.1.zip) · [MIT](LICENSE)
 
 > You can’t see the forest for the trees.
 
 Insight is a read-only agent skill that helps you spot overlooked connections in your project’s history. It compares your design notes, logs, data, and feedback with your original goals to see what recent changes have solved and where further work could pay off.
 
 When you keep revisiting the same problem, Insight looks for solutions in other fields that face similar challenges, even if you haven’t named those fields. It explains which techniques you could adapt and which findings might inform your next move.
+
+If you already have an idea but don’t know what to call it, Insight can help you find the terms specialists use, distinguish related concepts, and point you to original sources.
 
 I hope Insight sparks fresh ideas for your own work.
 
@@ -70,7 +72,7 @@ Each pair of mornings is seven days apart. The records don’t track walking rou
 
 ## Try it on your project
 
-Unzip the [package](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/main/Insight-skill-v3.0.0.zip) or use the [`insight/`](insight/) folder from this repository. For [Codex](https://developers.openai.com/codex/skills/), copy the entire folder into `~/.agents/skills/` and open your project.
+Unzip the [package](https://github.com/ZEVIN17/Insight-skill/raw/refs/heads/main/Insight-skill-v4.0.1.zip) or use the [`insight/`](insight/) folder from this repository. For [Codex](https://developers.openai.com/codex/skills/), copy the entire folder into `~/.agents/skills/` and open your project.
 
 **Not sure what to ask yet?** One line is enough.
 
@@ -87,7 +89,10 @@ Insight follows an idea through the project’s history. Did it make it into pra
 | Rethinking a priority | `$insight We’ve spent two months speeding things up. Is performance still the biggest thing holding us back?` |
 | Two things don’t add up | `$insight Our scores keep going up with every release, but users still have the same complaints. How can both be true?` |
 | Stuck after several attempts | `$insight I know there are two lines on the target. I went from stacking 8 frames to 64. Why do I still see just one peak?` |
+| Finding the right term | `$insight How many more trips could one extra bike make possible? What’s that question called, and how do people estimate it?` |
 | Weighing a decision | `$insight The west exit has more rentals. We only have so many bikes to go around next week. I’m torn about sending more of them west.` |
+
+When you’re weighing a decision, Insight checks the evidence most likely to change its advice, within your permissions and budget. If you’re considering a new version, for example, it looks at what the update fixes and which previously reliable tasks now fail.
 
 You can stop at “just one peak.” **You don’t have to think of Hubble to learn something from astronomy.** Insight revisits your records, looks at how others have tackled similar problems, and checks their ideas against your evidence. It explains what fits and what’s still uncertain.
 

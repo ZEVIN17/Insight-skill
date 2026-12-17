@@ -48,6 +48,9 @@ class ToolTests(unittest.TestCase):
                                "--group", "kind", "--columns", "lex", "rank", "section")
         overall = report["overall"]
         self.assertEqual(overall["hits"], {"lex": 6, "rank": 6, "section": 8})
+        self.assertEqual(overall["exclusive_hits"], {"lex": 0, "rank": 2, "section": 3})
+        self.assertEqual(report["by_group"]["scoped"]["exclusive_hits"],
+                         {"lex": 0, "rank": 0, "section": 2})
         self.assertEqual(overall["oracle_union_hits"], 11)
         self.assertEqual(overall["pairs"][0]["net"], 0)
         self.assertEqual(overall["pairs"][0]["lost"], 2)
@@ -108,6 +111,9 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(report["order"], [f"file{i+1}" for i in range(5)])
         summary = report["overall"]
         self.assertEqual(summary["oracle_union_hits"], sum(any(x) for x in rows))
+        for i, name in enumerate(report["order"]):
+            self.assertEqual(summary["exclusive_hits"][name],
+                             sum(x[i] and sum(x) == 1 for x in rows))
         self.assertEqual(sum(summary["patterns"].values()), len(rows))
         self.assertEqual(len(summary["pairs"]), 10)
         for pair in summary["pairs"]:
@@ -168,6 +174,41 @@ class ToolTests(unittest.TestCase):
         filtered = self.run_tool(INDEX, self.root, "--match", "设计", "--match", "分数")
         self.assertEqual(filtered["matched_per_kind"], {"design": 1, "data": 1})
         self.run_tool(INDEX, self.root / "sub", error="existing directory")
+
+    def test_exclusive_depends_on_comparison_set(self):
+        f = self.put("pairs.csv", "id,a,b,c\n1,1,0,1\n2,0,1,0")
+        two = self.run_tool(PAIR, f, "--columns", "a", "b")
+        self.assertEqual(two["overall"]["exclusive_hits"], {"a": 1, "b": 1})
+        three = self.run_tool(PAIR, f, "--columns", "a", "b", "c", "--brief", raw=True)
+        self.assertIn("a为0，b为1，c为0", three)
+
+    def test_optional_outline(self):
+        page = self.put("final.htm", "<title>New &amp; Old</title><script>'<h1>hidden</h1>'</script>"
+                       "<h1>New &amp; Old</h1><h2>验证<b>条件</b></h2><p>private</p>")
+        self.put("初稿.md", "\ufeff# 旧计划\n```py\n# hidden\n```\n## 变化\nprivate")
+        self.put("totals.csv", 'id,"type,name",hit\nprivate,private,1')
+        self.put("secret.md", "# hidden")
+        (self.root / "copy.html").symlink_to(page)
+        self.assertNotIn("headings", str(self.run_tool(INDEX, self.root)))
+        d = self.run_tool(INDEX, self.root, "--outline")
+        rows = {r["path"]: r for group in d["files"].values() for r in group}
+        self.assertEqual(set(rows), {"final.htm", "初稿.md", "totals.csv"})
+        self.assertEqual(rows["final.htm"]["headings"], ["New & Old", "验证条件"])
+        self.assertEqual(rows["初稿.md"]["headings"], ["旧计划", "变化"])
+        self.assertEqual(rows["totals.csv"]["columns"], ["id", "type,name", "hit"])
+        self.assertNotIn("private", str(d))
+
+    def test_outline_limits(self):
+        self.put("long.md", "# 方案\n" + "x"*65536 + "\n# outside")
+        self.put("broken.csv", '"unfinished,header\nprivate,1')
+        self.put("data.tsv", "a\tb\nprivate\t1")
+        d = self.run_tool(INDEX, self.root, "--outline")
+        rows = {r["path"]: r for group in d["files"].values() for r in group}
+        self.assertTrue(rows["long.md"]["partial_outline"])
+        self.assertEqual(rows["long.md"]["headings"], ["方案"])
+        self.assertTrue(rows["broken.csv"]["outline_unavailable"])
+        self.assertEqual(rows["data.tsv"]["columns"], ["a", "b"])
+        self.assertNotIn("private", str(d))
 
     def test_index_limits(self):
         for i in range(12):

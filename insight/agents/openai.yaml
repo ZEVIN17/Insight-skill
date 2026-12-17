@@ -1,4 +1,4 @@
 interface:
   display_name: "洞见 · Insight"
-  short_description: "从已有判断出发，发现遗漏的联系，借鉴其他领域解决相似难题的办法"
-  default_prompt: "用 $insight 看看最近这段工作，有没有什么我们一直没注意到、却会改变判断的事？"
+  short_description: "从项目里发现容易忽略的联系，找到专业术语和其他领域值得借鉴的做法"
+  default_prompt: "用 $insight 看看最近的工作，有哪些容易忽略的发现，又有哪些我没提到的专业概念或做法值得了解？"

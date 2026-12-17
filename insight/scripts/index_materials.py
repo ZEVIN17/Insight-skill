@@ -1,7 +1,9 @@
-"""List research materials without opening them. Only print file metadata to stdout."""
+"""List project metadata. Optionally preview headings and table headers locally."""
 import argparse
 from collections import Counter, deque
+import csv
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path
@@ -18,11 +20,87 @@ TYPES = {
     "data": set(".csv .tsv .json .jsonl .ndjson .parquet .xlsx .xls .log .arrow .feather".split()),
     "code": set(".py .ipynb .r .jl .m .sh .rs .c .cc .cpp .js .ts .sql .swift .java .go .cu".split()),
     "config": set(".toml .yaml .yml .ini .cfg".split()),
-    "notes": set(".md .txt .rst .org .mdx .tex .docx .pptx .html .rtf".split()),
+    "notes": set(".md .txt .rst .org .mdx .tex .docx .pptx .html .htm .rtf".split()),
 }
 DESIGN = re.compile("readme|overview|objective|proposal|architecture|design|roadmap|plan|立项|规划|方案|架构|设计|目标|总览")
 HISTORY = re.compile("history|conversation|meeting|decision|handoff|changelog|review|progress|纪要|对话|进展|回顾|交接|复盘|记录|周报")
 RESULTS = re.compile("result|report|metric|score|benchmark|evaluation|评测|结果|报告|指标")
+PREFIX_BYTES = 65536
+
+
+class Headings(HTMLParser):
+    """Only completed title and heading elements. No network or script execution."""
+    def __init__(self):
+        super().__init__()
+        self.items = []
+        self.tag = None
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("title", "h1", "h2", "h3"):
+            self.tag, self.parts = tag, []
+
+    def handle_data(self, data):
+        if self.tag:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if self.tag == tag:
+            self.items.append("".join(self.parts))
+            self.tag = None
+
+
+def markdown_headings(text):
+    fence = None
+    for line in text.splitlines():
+        if fence:
+            if fence.fullmatch(line):
+                fence = None
+            continue
+        marker = re.match(r" {0,3}(```+|~~~+)", line)
+        if marker:
+            run = marker[1]
+            fence = re.compile(r" {0,3}%s{%d,}\s*" % (run[0], len(run)))
+            continue
+        heading = re.match(r" {0,3}#{1,3}[ \t]+(.+)", line)
+        if heading:
+            yield heading[1]
+
+
+def add_outline(root, row):
+    path = root / row["path"]
+    ext = path.suffix.casefold()
+    if ext not in (".md", ".mdx", ".html", ".htm", ".csv", ".tsv") and path.name.casefold() != "readme":
+        return
+    try:
+        if path.is_symlink() or not path.is_file() or root not in path.resolve().parents:
+            raise ValueError("path changed")
+        with path.open("rb") as stream:
+            raw = stream.read(PREFIX_BYTES + 1)
+        partial = len(raw) > PREFIX_BYTES
+        text = raw[:PREFIX_BYTES].decode("utf-8-sig", errors="replace")
+        if "\x00" in text:
+            raise ValueError("binary input")
+        if ext in (".csv", ".tsv"):
+            # Never return a data row. The caller must know these tables have headers.
+            line, newline, _ = text.partition("\n")
+            if partial and not newline:
+                raise ValueError("incomplete header")
+            cells = next(csv.reader([line], delimiter="\t" if ext == ".tsv" else ",", strict=True))
+            row["columns"] = [cell[:64] for cell in cells[:16]]
+            row["column_count"] = len(cells)
+            return
+        if ext in (".html", ".htm"):
+            parser = Headings()
+            parser.feed(text)
+            values = parser.items
+        else:
+            values = markdown_headings(text.rpartition("\n")[0] if partial else text)
+        titles = dict.fromkeys(" ".join(value.split())[:100] for value in values if value.strip())
+        row["headings"] = list(titles)[:6]
+        row["partial_outline"] = partial or len(titles) > 6
+    except (OSError, ValueError, RuntimeError, AssertionError, csv.Error):
+        row["outline_unavailable"] = True
 
 
 def kind(path):
@@ -109,6 +187,8 @@ def main():
     cli.add_argument("--match", action="append", default=[], help="path substring, repeat for OR")
     cli.add_argument("--limit", type=int, default=8, help="examples per file category")
     cli.add_argument("--budget", type=int, default=20000, help="maximum entries visited")
+    cli.add_argument("--outline", action="store_true",
+                     help="read selected local Markdown/HTML headings and CSV/TSV first rows (assumes headers)")
     args = cli.parse_args()
     root = args.root.expanduser()
     if root.is_symlink() or not root.is_dir():
@@ -120,6 +200,10 @@ def main():
                            args.limit, args.budget)
     except OSError as exc:
         cli.error(str(exc))
+    if args.outline:
+        for rows in result["files"].values():
+            for row in rows:
+                add_outline(root.resolve(), row)
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
 
 
